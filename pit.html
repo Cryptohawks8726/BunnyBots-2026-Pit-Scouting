@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bunnybots 2026 Pit Scouting</title>
+<script src="qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:#111;color:#f5f5f5;margin:0 auto;padding:12px;max-width:480px}
+h1{text-align:center;font-size:1.25rem;margin:4px 0 12px;color:#3b82f6}
+.card{background:#1e1e1e;border:1px solid #333;border-radius:10px;padding:12px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:1rem;color:#93c5fd;border-bottom:1px solid #333;padding-bottom:4px}
+.row-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+.field{margin-top:8px}
+label{display:block;font-size:.75rem;color:#bbb;margin-bottom:3px;font-weight:600}
+input[type=text],input[type=number],select{width:100%;height:38px;background:#2a2a2a;color:#fff;border:1px solid #444;border-radius:6px;padding:0 8px;font-size:.9rem}
+textarea{width:100%;min-height:60px;background:#2a2a2a;color:#fff;border:1px solid #444;border-radius:6px;padding:8px;font-size:.9rem;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.checks label{display:flex;align-items:center;gap:5px;background:#2a2a2a;border:1px solid #444;padding:6px 10px;border-radius:6px;font-size:.85rem;color:#fff;font-weight:400;cursor:pointer}
+.btn{padding:12px;border:none;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;width:100%}
+.btn-qr{background:#2563eb;color:#fff;margin-top:6px}.btn-reset{background:#333;color:#ddd}
+.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#qrModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px}
+#qrBox{background:#fff;color:#111;padding:20px;border-radius:12px;text-align:center;max-width:340px;width:100%}
+#qrTitle{font-size:1.25rem;display:block}
+#qrcode{display:flex;justify-content:center;margin:14px 0}
+</style>
+</head>
+<body>
+<h1>Bunnybots 2026 Pit Scouting</h1>
+<form id="pitForm" onsubmit="return false">
+
+<div class="card"><h2>Team Info</h2>
+<div class="row-2">
+  <div><label>Scouter Initials</label><input id="scouter" type="text" placeholder="AB" autocomplete="off"></div>
+  <div><label>Team #</label><input id="team" type="number" placeholder="449" autocomplete="off"></div>
+</div>
+</div>
+
+<div class="card"><h2>1. Robot Mechanisms</h2>
+<div class="field" style="margin-top:0">
+  <label>1. What drivetrain are you using?</label>
+  <select id="drivetrain" autocomplete="off">
+    <option value="" selected>Select one...</option>
+    <option>Swerve</option>
+    <option>Tank / West Coast</option>
+    <option>Mecanum</option>
+    <option>Other</option>
+  </select>
+</div>
+<div class="field">
+  <label>2. What type of intake are you using?</label>
+  <input id="intake" type="text" placeholder="e.g., Over-the-bumper roller, claw..." autocomplete="off">
+</div>
+<div class="field">
+  <label>3. What type of indexer are you using?</label>
+  <input id="indexer" type="text" placeholder="e.g., Belts, rollers, hopper, none..." autocomplete="off">
+</div>
+<div class="field">
+  <label>4. What outtake / shooter / elevator are you using?</label>
+  <input id="outtake" type="text" placeholder="e.g., Cascade elevator + claw..." autocomplete="off">
+</div>
+<div class="field">
+  <label>5. What is the most complex system on your robot?</label>
+  <input id="complexSys" type="text" placeholder="Describe mechanism or software..." autocomplete="off">
+</div>
+</div>
+
+<div class="card"><h2>2. Strategy & Scoring</h2>
+<div class="field" style="margin-top:0">
+  <label>6. Are you aiming for Pantry or Oven?</label>
+  <select id="scoringTarget" autocomplete="off">
+    <option value="" selected>Select one...</option>
+    <option>Pantry</option>
+    <option>Oven</option>
+    <option>Both</option>
+    <option>Defense / Support</option>
+  </select>
+</div>
+<div class="field">
+  <label>7. What level are you aiming for in the Pantry? (Check all)</label>
+  <div class="checks">
+    <label><input type="checkbox" class="pantryChk" value="L1"> L1</label>
+    <label><input type="checkbox" class="pantryChk" value="L2"> L2</label>
+    <label><input type="checkbox" class="pantryChk" value="L3"> L3</label>
+    <label><input type="checkbox" class="pantryChk" value="None"> None</label>
+  </div>
+</div>
+</div>
+
+<div class="card"><h2>3. Team Highlights</h2>
+<div class="field" style="margin-top:0">
+  <label>8. What part of the robot are you most proud of?</label>
+  <textarea id="mostProud" placeholder="Write answer here..." autocomplete="off"></textarea>
+</div>
+<div class="field">
+  <label>9. What is the best part of the robot according to you?</label>
+  <textarea id="bestPart" placeholder="Write answer here..." autocomplete="off"></textarea>
+</div>
+</div>
+
+<button type="button" class="btn btn-qr" onclick="makeQR()">Generate QR</button>
+</form>
+
+<div id="qrModal" onclick="this.style.display='none'">
+  <div id="qrBox" onclick="event.stopPropagation()">
+    <strong id="qrTitle">Pit - Team 449</strong>
+    <div id="qrcode"></div>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-reset" onclick="document.getElementById('qrModal').style.display='none'">Close</button>
+      <button type="button" class="btn btn-qr" style="margin-top:0" onclick="resetForm()">Next Team</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function clean(s){return s.replace(/[\t\r\n]+/g," ").trim()}
+function getChk(c){const a=Array.from(document.querySelectorAll("."+c+":checked")).map(e=>e.value);return a.length?a.join(", "):"None"}
+function v(id){return document.getElementById(id).value}
+
+function makeQR(){
+  if(typeof QRCode==="undefined"){alert("Make sure qrcode.min.js is in the same folder as this HTML file!");return}
+  const vals=[
+    clean(v("scouter")),
+    v("team"),
+    v("drivetrain"),
+    clean(v("intake")),
+    clean(v("indexer")),
+    clean(v("outtake")),
+    clean(v("complexSys")),
+    v("scoringTarget"),
+    getChk("pantryChk"),
+    clean(v("mostProud")),
+    clean(v("bestPart"))
+  ];
+  document.getElementById("qrcode").innerHTML="";
+  document.getElementById("qrTitle").textContent="Pit - Team "+(vals[1]||"?");
+  new QRCode(document.getElementById("qrcode"),{
+    text:vals.join("\t"),
+    width:240,
+    height:240,
+    correctLevel:QRCode.CorrectLevel.L
+  });
+  document.getElementById("qrModal").style.display="flex";
+}
+
+function resetForm(){
+  if(!confirm("Reset form for next team?"))return;
+  document.getElementById("qrModal").style.display="none";
+  const s=v("scouter");
+  document.getElementById("pitForm").reset();
+  document.getElementById("scouter").value=s;
+  document.querySelectorAll("select").forEach(el=>el.selectedIndex=0);
+}
+
+window.addEventListener("load",function(){
+  document.getElementById("pitForm").reset();
+  document.querySelectorAll("select").forEach(el=>el.selectedIndex=0);
+});
+</script>
+</body>
+</html>
