@@ -60,15 +60,11 @@ textarea{width:100%;min-height:60px;background:#2a2a2a;color:#fff;border:1px sol
   <label>4. What outtake / shooter / elevator are you using?</label>
   <input id="outtake" type="text" placeholder="e.g., Cascade elevator + claw..." autocomplete="off">
 </div>
-<div class="field">
-  <label>5. What is the most complex system on your robot?</label>
-  <input id="complexSys" type="text" placeholder="Describe mechanism or software..." autocomplete="off">
-</div>
 </div>
 
 <div class="card"><h2>2. Strategy & Scoring</h2>
 <div class="field" style="margin-top:0">
-  <label>6. Are you aiming for Pantry or Oven?</label>
+  <label>5. Are you aiming for Pantry or Oven?</label>
   <select id="scoringTarget" autocomplete="off">
     <option value="" selected>Select one...</option>
     <option>Pantry</option>
@@ -78,24 +74,13 @@ textarea{width:100%;min-height:60px;background:#2a2a2a;color:#fff;border:1px sol
   </select>
 </div>
 <div class="field">
-  <label>7. What level are you aiming for in the Pantry? (Check all)</label>
+  <label>6. What level are you aiming for in the Pantry? (Check all)</label>
   <div class="checks">
     <label><input type="checkbox" class="pantryChk" value="L1"> L1</label>
     <label><input type="checkbox" class="pantryChk" value="L2"> L2</label>
     <label><input type="checkbox" class="pantryChk" value="L3"> L3</label>
     <label><input type="checkbox" class="pantryChk" value="None"> None</label>
   </div>
-</div>
-</div>
-
-<div class="card"><h2>3. Team Highlights</h2>
-<div class="field" style="margin-top:0">
-  <label>8. What part of the robot are you most proud of?</label>
-  <textarea id="mostProud" placeholder="Write answer here..." autocomplete="off"></textarea>
-</div>
-<div class="field">
-  <label>9. What is the best part of the robot according to you?</label>
-  <textarea id="bestPart" placeholder="Write answer here..." autocomplete="off"></textarea>
 </div>
 </div>
 
@@ -127,11 +112,8 @@ function makeQR(){
     clean(v("intake")),
     clean(v("indexer")),
     clean(v("outtake")),
-    clean(v("complexSys")),
     v("scoringTarget"),
-    getChk("pantryChk"),
-    clean(v("mostProud")),
-    clean(v("bestPart"))
+    getChk("pantryChk")
   ];
   document.getElementById("qrcode").innerHTML="";
   document.getElementById("qrTitle").textContent="Pit - Team "+(vals[1]||"?");
